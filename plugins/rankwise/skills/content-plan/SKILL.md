@@ -6,7 +6,7 @@ argument-hint: "[domain or topic]"
 
 # Content plan
 
-This skill turns measured gaps into a short list of articles, then puts the ones the user picks into the Rankwise Content Planner. It uses the Rankwise MCP server from this plugin and needs a signed-in Rankwise workspace.
+This skill turns measured gaps into a short list of articles, then puts the ones the user picks into the Rankwise Content Planner. It uses the Rankwise MCP server from this plugin and needs a signed-in Rankwise workspace. If the user has no workspace yet, run the `ai-visibility-audit` skill instead: its claim link opens a workspace with their domain already added.
 
 ## Ground rules
 
@@ -26,6 +26,7 @@ This skill turns measured gaps into a short list of articles, then puts the ones
 4. Call `list_opportunities` with `limit: 10`. Each opportunity has a topic, its queries, and demand, gap and feasibility scores. Skip one that already has a brief or an article.
 5. Call `list_questions` with the `domain_id`. Keep the questions marked `not_cited`.
 6. Call `get_planner` and `list_keywords` so you do not propose a keyword that is already planned, being written or published.
+7. Call `list_briefs` with `status: "draft"` so you do not draft a brief that already exists. Offer an existing draft instead of a new one.
 
 ## 2. Propose the plan
 

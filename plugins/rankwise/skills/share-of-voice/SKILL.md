@@ -34,4 +34,4 @@ This skill explains a domain's AI share of voice from one Rankwise workspace. It
 
 ## Fresh snapshot (ask first)
 
-`refresh_share_of_voice` returns the last snapshot instead when one is less than 12 hours old. Call it only when the user asks for a fresh number and agrees to the cost.
+`refresh_share_of_voice` uses no Rankwise credits, but it buys new data, so call it only when the user asks for a fresh number and agrees. When a snapshot is less than 12 hours old it returns that one instead, because the source index lags by days.

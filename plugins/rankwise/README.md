@@ -17,10 +17,10 @@ Claude also picks a skill on its own when your question matches it, such as "Can
 1. Install the plugin. On Claude Code 2.1.275 or later, one line does it:
 
    ```
-   /plugin install rankwise --marketplace <owner>/<repo>
+   /plugin install rankwise --marketplace 0xrome/claude-plugins
    ```
 
-   Or add the marketplace first: `/plugin marketplace add <owner>/<repo>`, then `/plugin install rankwise@founder-ventures`.
+   Or add the marketplace first: `/plugin marketplace add 0xrome/claude-plugins`, then `/plugin install rankwise@founder-ventures`.
 2. Ask a question. The free checks work at once.
 3. For workspace data, Claude Code asks you to sign in to Rankwise the first time a skill reads your workspace. You can also run `/mcp`, pick `plugin:rankwise:rankwise` and choose Authenticate.
 
@@ -40,3 +40,7 @@ If you already connected Rankwise as a claude.ai connector, Claude Code may show
 - Contact: https://tryrankwise.com/contact
 - Privacy: https://tryrankwise.com/privacy
 - Terms: https://tryrankwise.com/terms
+
+## OpenAI (Codex) build
+
+`.codex-plugin/` holds the manifest for the OpenAI plugin portal, with the same skills and icons. Its `mcp.json` takes no `type`, so it lives there and the build puts it at the ZIP root. Build the ZIP from the Rankwise app repo with `npm run openai:package` (it reads this folder from `RANKWISE_PLUGIN_DIR`, or from `../fv-claude-plugins` next to the app).

@@ -42,6 +42,7 @@ Restart Claude Code (or run `/reload-plugins`) after installing. The skills run 
 plugins/rankwise/
   .claude-plugin/plugin.json
   .mcp.json                         https://tryrankwise.com/api/mcp
+  .codex-plugin/                    OpenAI plugin portal manifest (built from the Rankwise app)
   skills/{ai-visibility-audit,content-plan,share-of-voice}/SKILL.md
 plugins/debriefing/
   .claude-plugin/plugin.json
@@ -73,6 +74,8 @@ curl -s -X POST https://tryrankwise.com/api/mcp -H 'Content-Type: application/js
 ```
 
 (and the same for `https://debriefing.io/mcp`). `tools/list` needs no sign-in on either server.
+
+For Rankwise this is also a unit test: with this repo checked out next to the app (`~/Dev/fv-claude-plugins`) or at `RANKWISE_PLUGIN_DIR`, `npx vitest run lib/mcp/__tests__/claude-plugin.test.ts` in the app fails when a skill names a tool the app does not register.
 
 Bump `version` in a plugin's `plugin.json` for each release. Installed users stay on the old version until it changes.
 
@@ -124,5 +127,5 @@ Store the header on the OAuth token row when a plugin connection first signs in.
 2. **Public or private.** Public (decided 2026-11-12). The plugins only reach people when the repo is public. Nothing in it is secret: two public MCP URLs, skill text and logos.
 3. **License.** MIT, copyright Founder Ventures Holdings, LLC (decided 2026-11-12). The plugin directory refuses a plugin with no license.
 4. **Listings.** Submit each plugin to Anthropic's plugin directory (`claude plugin validate <plugin> --profile directory` passes), and decide whether to list the marketplace in community catalogs.
-5. **The existing Rankwise plugin.** `~/Dev/rankwiseapp/plugins/rankwise` (DEV-490) has an older Rankwise plugin with two skills (`audit-to-briefs`, `read-share-of-voice`) and a test that checks its tool names. Pick one home so the two do not drift.
+5. **The existing Rankwise plugin.** Decided 2026-11-12: this repo is the one home. The older `rankwiseapp/plugins/rankwise` (DEV-490) is removed; what its two skills (`audit-to-briefs`, `read-share-of-voice`) had that these lacked is ported, its OpenAI manifest moved to `plugins/rankwise/.codex-plugin/`, and its tool-name test now reads these skills.
 6. **The app attribution change** above, one card per app.

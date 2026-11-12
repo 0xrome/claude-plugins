@@ -1,0 +1,35 @@
+{
+  "name": "founder-ventures",
+  "description": "Claude Code plugins for Rankwise (AI search visibility) and Debriefing (competitive intelligence).",
+  "owner": {
+    "name": "Founder Ventures",
+    "url": "https://founderventures.io"
+  },
+  "plugins": [
+    {
+      "name": "rankwise",
+      "source": "./plugins/rankwise",
+      "description": "Find out whether AI engines cite your site, and what to publish so they do. Free crawler and citation checks without an account, plus your Rankwise workspace after sign-in.",
+      "category": "marketing",
+      "tags": [
+        "ai-search",
+        "ai-visibility",
+        "geo",
+        "seo",
+        "content"
+      ]
+    },
+    {
+      "name": "debriefing",
+      "source": "./plugins/debriefing",
+      "description": "Know what your competitors changed and how to answer it on a sales call. Every signal comes with its source evidence.",
+      "category": "sales",
+      "tags": [
+        "competitive-intelligence",
+        "battlecards",
+        "competitors",
+        "sales"
+      ]
+    }
+  ]
+}

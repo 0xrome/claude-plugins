@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "debriefing": {
+      "type": "http",
+      "url": "https://debriefing.io/mcp",
+      "headers": {
+        "X-MCP-Source": "claude-code-plugin"
+      }
+    }
+  }
+}

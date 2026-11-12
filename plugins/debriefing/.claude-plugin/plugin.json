@@ -1,0 +1,24 @@
+{
+  "name": "debriefing",
+  "displayName": "Debriefing",
+  "version": "0.1.0",
+  "description": "Competitive intelligence for B2B SaaS teams, inside Claude Code. Connects the Debriefing MCP server and adds three skills: a competitor brief, what changed this week, and a battlecard for a deal. Every signal comes with its source evidence.",
+  "author": {
+    "name": "Debriefing",
+    "url": "https://debriefing.io"
+  },
+  "homepage": "https://debriefing.io/developers?tab=mcp",
+  "keywords": [
+    "competitive-intelligence",
+    "battlecards",
+    "competitors",
+    "sales",
+    "mcp"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://debriefing.io/developers?tab=mcp",
+  "supportUrl": "https://debriefing.io/contact",
+  "privacyPolicyUrl": "https://debriefing.io/privacy_policy",
+  "termsOfServiceUrl": "https://debriefing.io/terms",
+  "license": "MIT"
+}

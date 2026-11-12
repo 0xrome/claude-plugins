@@ -7,7 +7,7 @@
     "name": "Debriefing",
     "url": "https://debriefing.io"
   },
-  "homepage": "https://debriefing.io/developers?tab=mcp",
+  "homepage": "https://debriefing.io/developers?tab=mcp&ref=claude-plugin",
   "keywords": [
     "competitive-intelligence",
     "battlecards",
@@ -16,7 +16,7 @@
     "mcp"
   ],
   "icon": "./assets/logo.png",
-  "documentationUrl": "https://debriefing.io/developers?tab=mcp",
+  "documentationUrl": "https://debriefing.io/developers?tab=mcp&ref=claude-plugin",
   "supportUrl": "https://debriefing.io/contact",
   "privacyPolicyUrl": "https://debriefing.io/privacy_policy",
   "termsOfServiceUrl": "https://debriefing.io/terms",

@@ -7,7 +7,7 @@
     "name": "Rankwise",
     "url": "https://tryrankwise.com"
   },
-  "homepage": "https://tryrankwise.com/api-docs",
+  "homepage": "https://tryrankwise.com/api-docs?ref=claude-plugin",
   "keywords": [
     "ai-search",
     "ai-visibility",
@@ -17,7 +17,7 @@
     "mcp"
   ],
   "icon": "./assets/logo.png",
-  "documentationUrl": "https://tryrankwise.com/api-docs",
+  "documentationUrl": "https://tryrankwise.com/api-docs?ref=claude-plugin",
   "supportUrl": "https://tryrankwise.com/contact",
   "privacyPolicyUrl": "https://tryrankwise.com/privacy",
   "termsOfServiceUrl": "https://tryrankwise.com/terms",

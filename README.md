@@ -14,7 +14,7 @@ Each plugin is a remote MCP server (OAuth on first use) plus three skills. Atlas
 Inside Claude Code:
 
 ```
-/plugin marketplace add <owner>/<repo>
+/plugin marketplace add 0xrome/claude-plugins
 /plugin install rankwise@founder-ventures
 /plugin install debriefing@founder-ventures
 ```
@@ -22,12 +22,12 @@ Inside Claude Code:
 From a shell:
 
 ```bash
-claude plugin marketplace add <owner>/<repo>
+claude plugin marketplace add 0xrome/claude-plugins
 claude plugin install rankwise@founder-ventures
 claude plugin install debriefing@founder-ventures
 ```
 
-`<owner>/<repo>` is the GitHub repository once it exists. Until then, use the local path:
+To work from a local checkout instead:
 
 ```bash
 claude plugin marketplace add ~/Dev/fv-claude-plugins
@@ -118,11 +118,11 @@ The touch already stores `utm_campaign` (`c` in `lib/attribution/touch.ts`), so 
 
 Store the header on the OAuth token row when a plugin connection first signs in. That links one plugin connection to one workspace, which shows trial starts and paid conversions per install source.
 
-## Before publishing (Rome decides)
+## Publishing decisions
 
-1. **GitHub owner and repo name.** Suggested: `founder-ventures/claude-plugins`. The marketplace name `founder-ventures` becomes the `@founder-ventures` part of each install id, so pick it before anyone installs.
-2. **Public or private.** The plugins only reach people when the repo is public. Nothing in it is secret: two public MCP URLs, skill text and logos.
-3. **License.** Set to MIT (copyright Founder Ventures Holdings, LLC) because the plugin directory refuses a plugin with no license. Change it before publishing if you want another.
+1. **GitHub owner and repo name.** Decided 2026-11-12: `0xrome/claude-plugins`. The marketplace name `founder-ventures` becomes the `@founder-ventures` part of each install id, so pick it before anyone installs.
+2. **Public or private.** Public (decided 2026-11-12). The plugins only reach people when the repo is public. Nothing in it is secret: two public MCP URLs, skill text and logos.
+3. **License.** MIT, copyright Founder Ventures Holdings, LLC (decided 2026-11-12). The plugin directory refuses a plugin with no license.
 4. **Listings.** Submit each plugin to Anthropic's plugin directory (`claude plugin validate <plugin> --profile directory` passes), and decide whether to list the marketplace in community catalogs.
 5. **The existing Rankwise plugin.** `~/Dev/rankwiseapp/plugins/rankwise` (DEV-490) has an older Rankwise plugin with two skills (`audit-to-briefs`, `read-share-of-voice`) and a test that checks its tool names. Pick one home so the two do not drift.
 6. **The app attribution change** above, one card per app.

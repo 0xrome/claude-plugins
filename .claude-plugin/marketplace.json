@@ -11,7 +11,7 @@
       "source": {
         "source": "github",
         "repo": "0xrome/rankwise-plugin",
-        "sha": "f0f04b1a107deb07f86c5e24dd25cbe47bc0b117"
+        "sha": "1ca6e2963a1679e0212a4dba5fb1b115f90b5739"
       },
       "description": "Find out whether AI engines cite your site, and what to publish so they do. Free crawler and citation checks without an account, plus your Rankwise workspace after sign-in.",
       "category": "marketing",

@@ -26,5 +26,7 @@ if bad: sys.exit("README still names: " + ", ".join(sorted(set(bad))))
 open(dst, "w").write(t)
 PY
 cp "$SRC/assets/logo.png" "$SRC/assets/logo-dark.png" "$DST/assets/"
+# The directory reads the listing icon from .claude-plugin/icon.png.
+cp "$SRC/assets/logo.png" "$DST/.claude-plugin/icon.png"
 cp -R "$SRC/skills" "$DST/skills"
 echo "synced plugins/rankwise from $SRC at $(git -C "$SRC" rev-parse --short HEAD)"

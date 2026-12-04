@@ -1,0 +1,23 @@
+{
+  "name": "rankwise",
+  "version": "1.1.0",
+  "description": "Rankwise in Claude. Check whether AI answers cite your site, read your Search Console data, research keywords, plan and write articles, publish them to your CMS, and refresh pages that lose traffic. The free checks work without an account. Sign in with Rankwise for your own workspace.",
+  "author": {
+    "name": "Rankwise",
+    "url": "https://tryrankwise.com"
+  },
+  "homepage": "https://tryrankwise.com/api-docs?ref=plugin#mcp",
+  "repository": "https://github.com/0xrome/rankwise-plugin",
+  "license": "MIT",
+  "keywords": [
+    "rankwise",
+    "tryrankwise",
+    "rankwise mcp",
+    "ai search visibility",
+    "seo",
+    "geo",
+    "search console",
+    "content plan"
+  ],
+  "privacyPolicyUrl": "https://tryrankwise.com/privacy"
+}

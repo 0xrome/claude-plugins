@@ -4,10 +4,10 @@ A Claude Code plugin marketplace with two plugins:
 
 | Plugin | What it does | MCP server |
 | --- | --- | --- |
-| [`rankwise`](plugins/rankwise/README.md) | Find out whether AI engines cite your site, and what to publish so they do. | `https://tryrankwise.com/api/mcp` |
+| [`rankwise`](https://github.com/0xrome/rankwise-plugin) | Find out whether AI engines cite your site, and what to publish so they do. | `https://tryrankwise.com/api/mcp` |
 | [`debriefing`](plugins/debriefing/README.md) | Know what your competitors changed, with the evidence, and prepare for a deal against one. | `https://debriefing.io/mcp` |
 
-Each plugin is a remote MCP server (OAuth on first use) plus three skills. Atlas cards: RNK-852 (Rankwise) and DEB-485 (Debriefing).
+Each plugin is a remote MCP server (OAuth on first use) plus its skills: four for Rankwise, three for Debriefing. Atlas cards: RNK-852 (Rankwise) and DEB-485 (Debriefing).
 
 ## Install
 
@@ -33,17 +33,13 @@ To work from a local checkout instead:
 claude plugin marketplace add ~/Dev/fv-claude-plugins
 ```
 
-Restart Claude Code (or run `/reload-plugins`) after installing. The skills run as `/rankwise:ai-visibility-audit`, `/rankwise:content-plan`, `/rankwise:share-of-voice`, `/debriefing:competitor-brief`, `/debriefing:what-changed` and `/debriefing:deal-battlecard`.
+Restart Claude Code (or run `/reload-plugins`) after installing. The skills run as `/rankwise:get-started`, `/rankwise:ai-visibility-audit`, `/rankwise:content-plan`, `/rankwise:share-of-voice`, `/debriefing:competitor-brief`, `/debriefing:what-changed` and `/debriefing:deal-battlecard`.
 
 ## Layout
 
 ```
 .claude-plugin/marketplace.json     marketplace "founder-ventures", two entries
-plugins/rankwise/
-  .claude-plugin/plugin.json
-  .mcp.json                         https://tryrankwise.com/api/mcp
-  .codex-plugin/                    OpenAI plugin portal manifest (built from the Rankwise app)
-  skills/{ai-visibility-audit,content-plan,share-of-voice}/SKILL.md
+                                    rankwise: GitHub source 0xrome/rankwise-plugin, pinned to a commit
 plugins/debriefing/
   .claude-plugin/plugin.json
   .mcp.json                         https://debriefing.io/mcp
@@ -55,7 +51,6 @@ plugins/debriefing/
 ```bash
 export CLAUDE_CONFIG_DIR=$(mktemp -d)        # never your real config
 claude plugin validate .
-claude plugin validate plugins/rankwise --profile directory
 claude plugin validate plugins/debriefing --profile directory
 claude plugin marketplace add "$PWD"
 claude plugin install rankwise@founder-ventures
@@ -127,5 +122,5 @@ Store the header on the OAuth token row when a plugin connection first signs in.
 2. **Public or private.** Public (decided 2026-11-12). The plugins only reach people when the repo is public. Nothing in it is secret: two public MCP URLs, skill text and logos.
 3. **License.** MIT, copyright Founder Ventures Holdings, LLC (decided 2026-11-12). The plugin directory refuses a plugin with no license.
 4. **Listings.** Submit each plugin to Anthropic's plugin directory (`claude plugin validate <plugin> --profile directory` passes), and decide whether to list the marketplace in community catalogs.
-5. **The existing Rankwise plugin.** Decided 2026-11-12: this repo is the one home. The older `rankwiseapp/plugins/rankwise` (DEV-490) is removed; what its two skills (`audit-to-briefs`, `read-share-of-voice`) had that these lacked is ported, its OpenAI manifest moved to `plugins/rankwise/.codex-plugin/`, and its tool-name test now reads these skills.
+5. **The existing Rankwise plugin.** Decided 2026-11-12: this repo is the one home. The older `rankwiseapp/plugins/rankwise` (DEV-490) is removed; what its two skills (`audit-to-briefs`, `read-share-of-voice`) had that these lacked is ported, its OpenAI manifest moved to `plugins/rankwise/.codex-plugin/`, and its tool-name test now reads these skills. Changed 2026-12-04: the Rankwise plugin moved to its own public repo, `0xrome/rankwise-plugin`, with manifests for Claude Code, Codex, Cursor, Grok and Gemini CLI. This marketplace points at that repo, pinned to a commit. To ship a new version, push the plugin repo, then change the `sha` here. The app's tool-name test and the OpenAI ZIP builder read the plugin repo.
 6. **The app attribution change** above, one card per app.

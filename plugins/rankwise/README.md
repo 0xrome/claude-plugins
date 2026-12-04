@@ -38,7 +38,7 @@ The server also offers workflow prompts (`get_started`, `plan_content`, `write_a
 
 ## What it never does without asking
 
-The skills tell the assistant to ask before any tool that changes your workspace or spends credits. Tools that spend take an `idempotency_key`, so a retry never spends twice. Nothing publishes unless you ask for that article. The server never deletes a workspace, changes billing, creates API keys or connects a new integration: you do those in the Rankwise app.
+The skills tell the assistant to ask before any tool that changes your workspace or spends credits. Tools that spend take an `idempotency_key`, so a retry never spends twice. Nothing publishes unless you ask for that article. The server never deletes a workspace, changes billing or creates API keys. A plan change happens on a Stripe page that you open yourself. The server connects, changes or removes a publishing site only with a credential you give in the chat, and only after you agree.
 
 ## Skills
 
